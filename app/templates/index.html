@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Registro de estudiantes</title>
+</head>
+<body>
+  <h1>Registro de estudiantes</h1>
+  {% if error %}<p style="color:red">{{ error }}</p>{% endif %}
+
+  <form method="post">
+    <input name="cedula" placeholder="Cédula/ID" maxlength="20" required>
+    <input name="nombre_completo" placeholder="Nombre completo" maxlength="120" required>
+    <input name="carrera" placeholder="Carrera" maxlength="100" required>
+    <input name="correo" type="email" placeholder="Correo institucional" maxlength="254" required>
+    <button>Registrar</button>
+  </form>
+
+  {% if estudiantes is not none %}
+  <table border="1" cellpadding="6">
+    <tr><th>Cédula/ID</th><th>Nombre</th><th>Carrera</th><th>Correo</th></tr>
+    {% for e in estudiantes %}
+    <tr>{% for dato in e %}<td>{{ dato }}</td>{% endfor %}</tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+</body>
+</html>
