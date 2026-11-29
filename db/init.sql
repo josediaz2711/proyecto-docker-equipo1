@@ -9,4 +9,4 @@ CREATE TABLE IF NOT EXISTS estudiantes (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 REVOKE ALL PRIVILEGES ON registro.* FROM 'app'@'%';
-GRANT SELECT, INSERT ON registro.estudiantes TO 'app'@'%';
+GRANT SELECT, INSERT, UPDATE, DELETE ON registro.estudiantes TO 'app'@'%';
